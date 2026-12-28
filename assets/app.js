@@ -9,7 +9,7 @@ const run=()=>{const[q,c,y,s]=f.map(x=>x.value);let n=0;(s?[...all].sort((a,b)=>
 const id=Q.get('id')||'real-estate-1',box=$('#biz');
 function show(){const r=$('#reviews');if(!r)return;r.textContent='';const mine=get('reviews',[]).filter(x=>x.biz===id);
 [...mine,{name:'Sample reviewer',stars:5,title:'Would visit again',text:'Friendly team and clear pricing.'},{name:'Sample reviewer',stars:4,title:'Good overall',text:'Small wait, but the service was worth it.'}].forEach(x=>{const d=document.createElement('article');d.className='card quote';[['p','★'.repeat(x.stars)+'☆'.repeat(5-x.stars)],['h3',x.title],['p',x.text],['small',x.name]].forEach(([t,v])=>{const e=document.createElement(t);e.textContent=v;d.append(e)});d.firstChild.style.color='#d99a00';r.append(d)})}
-if(box){const t=$(`template[data-id="${CSS.escape(id)}"]`)||$('template');box.append(t.content.cloneNode(true));document.title=$('h1',box).textContent+' | Review360';show()}
+if(box){box.dataset.cat=id.startsWith('real-estate')?'real-estate':id.split('-')[0];const t=$(`template[data-id="${CSS.escape(id)}"]`)||$('template');box.append(t.content.cloneNode(true));document.title=$('h1',box).textContent+' | Review360';show()}
 const rf=$('#rform');
 if(rf){let v=0;const s=$$('.pick button',rf),paint=n=>s.forEach((b,i)=>{b.classList.toggle('lit',i<n);b.setAttribute('aria-checked',i+1===v)});
 s.forEach((b,i)=>{b.onclick=()=>{v=i+1;paint(v)};b.onmouseenter=()=>paint(i+1);b.onmouseleave=()=>paint(v)});
